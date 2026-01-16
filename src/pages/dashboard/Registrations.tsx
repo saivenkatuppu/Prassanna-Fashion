@@ -58,7 +58,8 @@ export default function Registrations() {
                 </Button>
             </div>
 
-            <div className="border border-border rounded-lg bg-card overflow-hidden">
+            {/* Desktop View */}
+            <div className="hidden md:block border border-border rounded-lg bg-card overflow-hidden">
                 <Table>
                     <TableHeader>
                         <TableRow className="bg-muted/50">
@@ -110,6 +111,47 @@ export default function Registrations() {
                         ))}
                     </TableBody>
                 </Table>
+            </div>
+
+            {/* Mobile View */}
+            <div className="md:hidden space-y-4">
+                {filteredRegistrations.map((reg) => (
+                    <div key={reg.id} className="bg-card p-4 rounded-lg border border-border shadow-sm space-y-3">
+                        <div className="flex justify-between items-start">
+                            <div>
+                                <h3 className="font-bold">{reg.name}</h3>
+                                <p className="text-sm text-muted-foreground">{reg.email}</p>
+                                <p className="text-xs text-muted-foreground">{reg.phone}</p>
+                            </div>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="-mr-2 h-8 w-8">
+                                        <MoreVertical className="w-4 h-4" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuItem>View Details</DropdownMenuItem>
+                                    <DropdownMenuItem>Send Reminder</DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </div>
+
+                        <div className="space-y-1">
+                            <p className="text-xs font-semibold text-muted-foreground">Webinar</p>
+                            <p className="text-sm line-clamp-1">{getWebinarTitle(reg.webinarId)}</p>
+                        </div>
+
+                        <div className="flex items-center justify-between text-sm pt-2 border-t border-border">
+                            <div className="flex items-center gap-2">
+                                <span className="text-muted-foreground text-xs">Attended:</span>
+                                <Checkbox checked={reg.attended} disabled className="h-4 w-4" />
+                            </div>
+                            <span className="text-xs text-muted-foreground">
+                                {reg.registeredAt.toLocaleDateString()}
+                            </span>
+                        </div>
+                    </div>
+                ))}
             </div>
         </div>
     );
