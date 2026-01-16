@@ -24,7 +24,15 @@ export default function Settings() {
                         <Label htmlFor="email">Email</Label>
                         <Input id="email" defaultValue="admin@prassanna.com" readOnly />
                     </div>
-                    <Button>Save Changes</Button>
+                    <Button
+                        onClick={() => {
+                            import("sonner").then(({ toast }) => {
+                                toast.success("Settings saved successfully");
+                            });
+                        }}
+                    >
+                        Save Changes
+                    </Button>
                 </CardContent>
             </Card>
         </div>
