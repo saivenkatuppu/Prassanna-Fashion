@@ -94,7 +94,8 @@ export default function Webinars() {
                 </div>
             </div>
 
-            <div className="border border-border rounded-lg bg-card overflow-hidden">
+            {/* Desktop View */}
+            <div className="hidden md:block border border-border rounded-lg bg-card overflow-hidden">
                 <Table>
                     <TableHeader>
                         <TableRow className="bg-muted/50">
@@ -184,6 +185,82 @@ export default function Webinars() {
                         )}
                     </TableBody>
                 </Table>
+            </div>
+
+            {/* Mobile View */}
+            <div className="md:hidden space-y-4">
+                {filteredWebinars.length > 0 ? (
+                    filteredWebinars.map((webinar) => (
+                        <div key={webinar.id} className="bg-card p-4 rounded-lg border border-border shadow-sm">
+                            <div className="flex justify-between items-start mb-4">
+                                <div className="flex items-center gap-3">
+                                    <img src={webinar.image} alt="" className="w-12 h-12 rounded-md object-cover" />
+                                    <div>
+                                        <h3 className="font-bold text-sm line-clamp-1">{webinar.title}</h3>
+                                        <p className="text-xs text-muted-foreground">{webinar.speaker}</p>
+                                    </div>
+                                </div>
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button variant="ghost" size="icon" className="-mr-2 h-8 w-8">
+                                            <MoreVertical className="w-4 h-4" />
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">
+                                        <DropdownMenuItem>
+                                            <Eye className="w-4 h-4 mr-2" /> View Details
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem>
+                                            <Edit className="w-4 h-4 mr-2" /> Edit Webinar
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem className="text-red-600">
+                                            <Trash2 className="w-4 h-4 mr-2" /> Delete
+                                        </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
+                                <div>
+                                    <p className="text-xs text-muted-foreground mb-1">Date & Time</p>
+                                    <p className="font-medium">{webinar.date.toLocaleDateString()}</p>
+                                    <p className="text-xs">{webinar.date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                                </div>
+                                <div>
+                                    <p className="text-xs text-muted-foreground mb-1">Mode</p>
+                                    <Badge variant="outline">{webinar.mode}</Badge>
+                                </div>
+                            </div>
+
+                            <div className="mb-4">
+                                <div className="flex justify-between text-xs mb-1">
+                                    <span className="text-muted-foreground">Seats Filled</span>
+                                    <span className="font-medium">{webinar.filledSeats}/{webinar.totalSeats}</span>
+                                </div>
+                                <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
+                                    <div
+                                        className="h-full bg-primary"
+                                        style={{ width: `${(webinar.filledSeats / webinar.totalSeats) * 100}%` }}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="flex items-center justify-between pt-3 border-t border-border">
+                                <Badge className={`${getStatusColor(webinar.status)} border-0`}>
+                                    {webinar.status}
+                                </Badge>
+                                <Button variant="ghost" size="sm" onClick={() => handleShare(webinar.title)} className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50">
+                                    <Share2 className="w-4 h-4 mr-2" />
+                                    Share
+                                </Button>
+                            </div>
+                        </div>
+                    ))
+                ) : (
+                    <div className="text-center py-12 text-muted-foreground bg-card rounded-lg border border-border">
+                        No webinars found matching your criteria.
+                    </div>
+                )}
             </div>
         </div>
     );

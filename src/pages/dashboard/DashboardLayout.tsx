@@ -62,16 +62,24 @@ export default function DashboardLayout() {
                             <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full" />
                         </Button>
                         <Separator orientation="vertical" className="h-6" />
-                        <div className="flex items-center gap-3">
+                        <Button
+                            variant="ghost"
+                            className="flex items-center gap-3 pl-0 hover:bg-transparent"
+                            onClick={() => {
+                                import("sonner").then(({ toast }) => {
+                                    toast.info("Profile settings coming soon");
+                                });
+                            }}
+                        >
                             <div className="text-right hidden sm:block">
                                 <p className="text-sm font-medium">Admin User</p>
-                                <p className="text-xs text-muted-foreground">Coordinator</p>
+                                <p className="text-xs text-muted-foreground font-normal">Coordinator</p>
                             </div>
                             <Avatar>
                                 <AvatarImage src="https://github.com/shadcn.png" />
                                 <AvatarFallback>AD</AvatarFallback>
                             </Avatar>
-                        </div>
+                        </Button>
                     </div>
                 </header>
 
