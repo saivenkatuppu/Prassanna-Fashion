@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import premium fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Premium Fashion Institute Design System */
+
+@layer base {
+  :root {
+    /* Brand Colors - Extracted from logo gradient */
+    --background: 30 30% 99%;
+    --foreground: 240 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 15%;
+
+    /* Primary - Rose/Magenta from logo */
+    --primary: 330 75% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Teal/Cyan accent from logo */
+    --secondary: 185 65% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted - Soft cream */
+    --muted: 30 20% 96%;
+    --muted-foreground: 240 5% 45%;
+
+    /* Accent - Warm gold */
+    --accent: 38 70% 60%;
+    --accent-foreground: 240 10% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 90%;
+    --input: 30 20% 90%;
+    --ring: 330 75% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom Brand Extensions */
+    --primary-glow: 320 70% 60%;
+    --secondary-glow: 190 60% 55%;
+    --cream: 40 40% 97%;
+    --champagne: 38 35% 92%;
+    --rose-light: 330 60% 95%;
+    --teal-light: 185 50% 95%;
+
+    /* Premium Gradients */
+    --gradient-brand: linear-gradient(135deg, hsl(185 65% 50%), hsl(330 75% 55%), hsl(280 60% 55%));
+    --gradient-hero: linear-gradient(180deg, hsl(30 30% 99%) 0%, hsl(330 60% 97%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(330 75% 55%) 0%, hsl(320 70% 60%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(38 70% 60%) 0%, hsl(30 65% 55%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 24px -4px hsl(240 10% 15% / 0.08);
+    --shadow-elevated: 0 8px 32px -8px hsl(240 10% 15% / 0.12);
+    --shadow-glow: 0 8px 32px -4px hsl(330 75% 55% / 0.25);
+    --shadow-card: 0 2px 16px -2px hsl(240 10% 15% / 0.06);
+
+    /* Sidebar defaults */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 8%;
+    --foreground: 30 20% 96%;
+
+    --card: 240 10% 10%;
+    --card-foreground: 30 20% 96%;
+
+    --popover: 240 10% 10%;
+    --popover-foreground: 30 20% 96%;
+
+    --primary: 330 70% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 185 55% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 8% 15%;
+    --muted-foreground: 30 10% 65%;
+
+    --accent: 38 60% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 8% 18%;
+    --input: 240 8% 18%;
+    --ring: 330 70% 60%;
+
+    --gradient-hero: linear-gradient(180deg, hsl(240 10% 8%) 0%, hsl(330 30% 12%) 100%);
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+/* Custom Utility Classes */
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .gradient-brand {
+    background: var(--gradient-brand);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-cta {
+    background: var(--gradient-cta);
+  }
+
+  .text-gradient {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Premium hover effects */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Elegant underline animation */
+  .elegant-underline {
+    @apply relative;
+  }
+
+  .elegant-underline::after {
+    content: '';
+    @apply absolute left-0 bottom-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .elegant-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+/* Custom Animations */
+@layer utilities {
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes slide-in-right {
+    0% { 
+      opacity: 0;
+      transform: translateX(30px); 
+    }
+    100% { 
+      opacity: 1;
+      transform: translateX(0); 
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.5s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.3), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  /* Stagger animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
