@@ -72,7 +72,7 @@ export function HeroSection() {
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <Link to="/#webinars">
+              <Link to="/register">
                 <Button variant="outline" size="xl" className="w-full sm:w-auto gap-3">
                   <Play className="w-5 h-5" />
                   Join Free Webinar

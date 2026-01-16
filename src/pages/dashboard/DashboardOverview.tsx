@@ -139,12 +139,14 @@ export default function DashboardOverview() {
                                 </Button>
                             </Link>
 
-                            <Button className="w-full justify-start gap-3 h-12" variant="outline">
-                                <div className="p-1 rounded-full bg-orange-500/10 text-orange-500">
-                                    <Users className="w-4 h-4" />
-                                </div>
-                                Manage Trainers
-                            </Button>
+                            <Link to="/dashboard/trainers" className="block">
+                                <Button className="w-full justify-start gap-3 h-12" variant="outline">
+                                    <div className="p-1 rounded-full bg-orange-500/10 text-orange-500">
+                                        <Users className="w-4 h-4" />
+                                    </div>
+                                    Manage Trainers
+                                </Button>
+                            </Link>
                         </div>
                     </CardContent>
                 </Card>

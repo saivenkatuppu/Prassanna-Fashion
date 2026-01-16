@@ -47,7 +47,17 @@ export default function DashboardLayout() {
                     </div>
 
                     <div className="flex items-center gap-4">
-                        <Button variant="ghost" size="icon" className="relative">
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="relative"
+                            onClick={() => {
+                                // Dynamic import to avoid circular dependency if needed, or just assume toast is available globally or imported
+                                import("sonner").then(({ toast }) => {
+                                    toast.info("No new notifications");
+                                });
+                            }}
+                        >
                             <Bell className="w-5 h-5 text-muted-foreground" />
                             <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full" />
                         </Button>

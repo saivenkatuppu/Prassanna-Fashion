@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles } from "lucide-react";
-
 export function CTASection() {
   return (
     <section id="contact" className="py-20 lg:py-28 relative overflow-hidden">
@@ -49,10 +49,12 @@ export function CTASection() {
             transition={{ delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Button variant="hero-outline" size="xl" className="group w-full sm:w-auto">
-              Enroll Now
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
+            <Link to="/enroll">
+              <Button variant="hero-outline" size="xl" className="group w-full sm:w-auto">
+                Enroll Now
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
             <Button
               variant="whatsapp"
               size="xl"

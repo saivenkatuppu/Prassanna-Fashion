@@ -41,21 +41,23 @@ export function WebinarsSection() {
           viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto mb-16 relative"
         >
-          <div className="absolute top-0 right-0 hidden lg:block">
-            <Link to="/login">
-              <Button variant="outline" size="sm">Open Dashboard</Button>
-            </Link>
-          </div>
+
           <span className="inline-block px-4 py-1.5 rounded-full bg-teal-light text-secondary text-sm font-medium mb-4">
             Upcoming Events
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
             Webinars & Workshops
           </h2>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground text-lg mb-8">
             Join our live sessions and workshops to experience our teaching style
             before enrolling in full programs.
           </p>
+
+          <div>
+            <Link to="/login">
+              <Button variant="outline" size="sm">Open Dashboard</Button>
+            </Link>
+          </div>
         </motion.div>
 
         {/* Webinar Cards */}

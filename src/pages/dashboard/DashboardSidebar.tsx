@@ -61,10 +61,12 @@ export function DashboardSidebar() {
             </div>
 
             <div className="p-4 border-t border-border">
-                <Button variant="ghost" className="w-full justify-start gap-3 text-red-500 hover:text-red-600 hover:bg-red-50">
-                    <LogOut className="w-5 h-5" />
-                    Logout
-                </Button>
+                <Link to="/">
+                    <Button variant="ghost" className="w-full justify-start gap-3 text-red-500 hover:text-red-600 hover:bg-red-50">
+                        <LogOut className="w-5 h-5" />
+                        Logout
+                    </Button>
+                </Link>
             </div>
         </div>
     );
